@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web2</title>
+    <style>
+        
+/* 确保 body 占据整个视口高度，并移除默认的 margin 和 padding */  
+body, html {  
+    background-image: url("{{url_for('static',filename='img/background.png')}}");
+    background-size: 100%;
+    background-attachment: fixed;
+    height: 100%;  
+    margin: 0;  
+    padding: 0;  
+    display: flex; /* 使用 Flexbox 布局 */  
+    justify-content: center; /* 水平居中 */  
+    align-items: center; /* 垂直居中 */  
+}  
+
+.title{
+    margin-top: 50px;
+    color: #008080;
+}
+
+.flag{
+    color: red;
+}
+input{
+    font-size: 17px;
+    font-family: "微软雅黑";
+    color: #696969;
+    margin-top: 50px;
+    height: 30px;
+    width: 200px;
+    border: #ccc;
+    border-radius: 5px;
+}
+button{
+    margin-top: 60px;
+    background-color: lightblue;
+    color: #696969;
+    width: 70px;
+    height: 40px;
+    border: #ccc;
+    border-radius: 3px;
+    cursor: pointer;
+    
+}
+/* 样式化居中的 div */  
+.main {  
+    width: 780px;
+    height: 550px;
+    background-color: rgba(255, 255, 255, .5); /* 浅灰色背景 */  
+    padding: 20px; /* 内边距 */  
+    border: 1px solid #ccc; /* 边框 */  
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 阴影效果 */  
+    border-radius: 8px; /* 圆角 */  
+    text-align: center; /* 文本居中 */  
+}
+    </style>
+    
+</head>
+<body>
+    <div class="main">
+        <h1 class="title">不知道要输入些什么?</h1>
+        <h1 class="title">不妨尝试输入个 Lixiney_aaaaaa 试试</h1>
+        <input type="text" id="text" class="text" name="text" maxlength="5"><br>
+        <button onclick="submit()">提交</button>
+        <h1 class="flag" id="flag"></h1>
+    </div>
+</body>
+<script>
+    function submit(){
+        const text = document.getElementById('text').value;
+        var xmlhttp = new XMLHttpRequest();
+        xmlhttp.onreadystatechange = function(){
+            if(xmlhttp.readyState==4 && xmlhttp.status==200){
+                document.getElementById('flag').innerHTML = xmlhttp.responseText;
+            }
+        }
+        xmlhttp.open("GET","/findSomething?str="+text,true);
+        xmlhttp.send();
+    }
+</script>
+</html>
