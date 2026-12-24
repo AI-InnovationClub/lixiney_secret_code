@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">铁柱的神秘代码</title>
+  <rect width="96" height="96" rx="22" fill="#202139"/>
+  <rect x="5" y="5" width="86" height="86" rx="17" fill="none" stroke="#c6afff" opacity=".22"/>
+  <g fill="none" stroke="#c6afff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="20" y="25" width="56" height="46" rx="8"/>
+      <path d="M20 36h56m-46-6h.1m6 0h.1m6 0h.1"/>
+      <path d="m36 46-7 7 7 7m24-14 7 7-7 7m-9-17-6 20" stroke="#83efd4"/>
+  </g>
+</svg>
